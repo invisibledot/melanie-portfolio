@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && staticrypt dist/work/* -r -d dist/work",
+    "build": "astro build && npx staticrypt dist/work/* -r -d dist/work",
     "preview": "astro preview",
     "astro": "astro"
   },
