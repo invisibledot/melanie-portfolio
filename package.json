@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && staticrypt dist/work/* -r -d dist/work",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -12,6 +12,7 @@
     "@astrojs/netlify": "^6.6.5",
     "@tailwindcss/vite": "^4.2.1",
     "astro": "^5.17.1",
+    "staticrypt": "^3.5.4",
     "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
