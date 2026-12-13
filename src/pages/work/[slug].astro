@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import ImageGallery from "../../components/ImageGallery.astro";
+import FullBleedLayout from "../../layouts/FullBleedLayout.astro";
+import ProjectOverlay from "../../components/ProjectOverlay.astro";
 import { getCollection } from "astro:content";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
-
   return projects.map((project) => ({
     params: { slug: project.slug },
     props: { project }
@@ -13,60 +13,45 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-
-// Extract fields from frontmatter
-const { title, year, tools, images } = project.data;
-
-// This line is the important one
+const { title, year, tools, images, display } = project.data;
 const { Content } = await project.render();
+
+const isOverlay = display === "overlay";
+const Layout = isOverlay ? FullBleedLayout : BaseLayout;
 ---
 
-<BaseLayout title={title}>
-
-<h1 class="text-4xl font-bold mb-4">{title}</h1>
-
-<p class="mb-6 opacity-70">
-{year} · {tools.join(", ")}
-</p>
-
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-
-  <!-- LEFT COLUMN: TEXT -->
-  <div class="lg:col-span-4">
-    <div class="prose prose-lg font-serif max-w-none">
+<Layout title={title}>
+  {isOverlay ? (
+    <ProjectOverlay title={title} year={year} tools={tools} images={images}>
       <Content />
-    </div>
-  </div>
+    </ProjectOverlay>
+  ) : (
+    <>
+      <h1 class="text-4xl font-bold mb-4">{title}</h1>
+      <p class="mb-6 opacity-70">{year} · {tools.join(", ")}</p>
 
-  <!-- RIGHT COLUMN: IMAGES -->
-  <div class="lg:col-span-8">
-    <div class="flex flex-col gap-6">
-
-      {images[0] && (
-        <img
-          src={images[0]}
-          alt=""
-          class="rounded-lg w-full"
-          loading="lazy"
-        />
-      )}
-
-      {images.length > 1 && (
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {images.slice(1).map((img) => (
-            <img
-              src={img}
-              alt=""
-              class="rounded-lg w-full"
-              loading="lazy"
-            />
-          ))}
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+          <div class="prose prose-lg font-serif max-w-none">
+            <Content />
+          </div>
         </div>
-      )}
 
-    </div>
-  </div>
-
-</div>
-
-</BaseLayout>
+        <div class="lg:col-span-8">
+          <div class="flex flex-col gap-6">
+            {images[0] && (
+              <img src={images[0]} alt="" class="rounded-lg w-full" loading="lazy" />
+            )}
+            {images.length > 1 && (
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {images.slice(1).map((img) => (
+                  <img src={img} alt="" class="rounded-lg w-full" loading="lazy" />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  )}
+</Layout>

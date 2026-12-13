@@ -1,6 +1,7 @@
 ---
 title: Bookmarks
 year: 2020
+display: overlay
 tools:
   - Photoshop
   - Illustrator

@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+import SEO from "../components/SEO.astro";
+import Nav from "../components/Navbar.astro";
+
+const { title, description, image, url } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- SEO -->
+    <SEO title={title} description={description} image={image} url={url} />
+  </head>
+
+  <body class="bg-white text-black font-sans">
+
+    <!-- Header (same width/padding as BaseLayout) -->
+    <div>
+      <header class="p-6 flex items-center justify-between">
+        <Nav />
+      </header>
+    </div>
+
+    <!-- Main Content: no max-width, no padding, so children reach the window edges -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer (same width/padding as BaseLayout) -->
+    <div class="max-w-7xl mx-auto p-6">
+      <footer class="p-6 flex flex-col md:flex-row justify-between items-center md:items-start gap-4 md:gap-0">
+        <div class="text-center md:text-left text-sm opacity-70">
+          © {new Date().getFullYear()} Melanie Amaral
+        </div>
+      </footer>
+    </div>
+
+  </body>
+</html>

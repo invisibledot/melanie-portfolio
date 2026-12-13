@@ -7,18 +7,8 @@ export const collections = {
       year: z.number(),
       tools: z.array(z.string()),
       cover: z.string(),
-      images: z.array(z.string())
+      images: z.array(z.string()),
+      display: z.enum(["default", "overlay"]).default("default")
     })
   }),
-  comics: defineCollection({
-    schema: z.object({
-      title: z.string(),
-      year: z.number(),
-      tagline: z.string(),
-      cover: z.string(),
-      images: z.array(z.string()),
-      order: z.number().optional(),
-      buyLink: z.string().optional()
-    })
-  })
 };
