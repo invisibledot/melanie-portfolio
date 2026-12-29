@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FullBleedLayout from "../../layouts/FullBleedLayout.astro";
+import ProjectOverlay from "../../components/ProjectOverlay.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const secrets = await getCollection("secrets");
+  return secrets.map((secret) => ({
+    params: { slug: secret.slug },
+    props: { secret }
+  }));
+}
+
+const { secret } = Astro.props;
+const { title, year, tools, images, display } = secret.data;
+const { Content } = await secret.render();
+
+const isOverlay = display === "overlay";
+const Layout = isOverlay ? FullBleedLayout : BaseLayout;
+---
+
+<Layout title={title}>
+  {isOverlay ? (
+    <ProjectOverlay title={title} year={year} tools={tools} images={images}>
+      <Content />
+    </ProjectOverlay>
+  ) : (
+    <>
+      <h1 class="text-4xl mb-4">{title}</h1>
+      <p class="font-sans uppercase text-xs tracking-wider mb-6 opacity-70">{year} · {tools.join(", ")}</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+          <div class="prose prose-lg font-serif max-w-none">
+            <Content />
+          </div>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div class="flex flex-col gap-6">
+            {images[0] && (
+              <img src={images[0]} alt="" class="rounded-lg w-full" loading="lazy" />
+            )}
+            {images.length > 1 && (
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {images.slice(1).map((img) => (
+                  <img src={img} alt="" class="rounded-lg w-full" loading="lazy" />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  )}
+</Layout>

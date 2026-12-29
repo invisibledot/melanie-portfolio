@@ -11,8 +11,8 @@ const { title, year, tools, images } = Astro.props;
             lg:pointer-events-auto pt-6 lg:p-6 lg:shadow-lg lg:backdrop-blur-md
             lg:bg-white/85"
     >
-      <h1 class="text-3xl font-bold mb-2">{title}</h1>
-      <p class="mb-4 opacity-70">{year} · {tools.join(", ")}</p>
+      <h1 class="text-3xl mb-2">{title}</h1>
+      <p class="font-sans uppercase text-xs tracking-wider mb-6 opacity-70">{year} · {tools.join(", ")}</p>
       <div class="prose font-serif max-w-none">
         <slot />
       </div>

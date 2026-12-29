@@ -1,7 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { Image } from 'astro:assets';
-import Portrait from '../assets/mel-back-1.jpg';
 ---
 
 <BaseLayout
@@ -11,13 +9,13 @@ import Portrait from '../assets/mel-back-1.jpg';
 >
 
 <h1 class="text-4xl font-bold mb-12">
-  Portfolio
+  Portfolio — down for maintenance
 </h1>
 
-  <div class="prose prose-lg prose-slate max-w-2xl w-full">
-    <p>
-      This page is being refurbished!
-    </p>
+<div class="prose prose-lg prose-slate max-w-2xl w-full">
+  <p>
+    This page is being refurbished right now. Please come back later, or email me at <a href="mailto:melanieamaral@gmail.com">melanieamaral@gmail.com</a>
+  </p>
 </div>
 
 </BaseLayout>

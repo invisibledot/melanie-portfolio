@@ -1,34 +1,31 @@
 ---
-import "../styles/global.css";
-import SEO from "../components/SEO.astro";
-import Nav from "../components/Navbar.astro"
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
 
-const { title, description, image, url } = Astro.props;
+const projects = await getCollection("projects");
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
+<BaseLayout
+  title="Melanie Amaral, Artist & Illustrator"
+  description="Portfolio of Melanie Amaral — Commercial art and design"
+  url="https://www.melanieamaral.com/work"
+>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<h1 class="text-4xl mb-12">
+Commercial art and design
+</h1>
 
-    <!-- SEO -->
-    <SEO title="Melanie Amaral" description="Portfolio of Melanie Amaral — Commercial art and design" image={image} url="https://www.melanieamaral.com" />
-  </head>
+<div class="columns-1 md:columns-2 gap-10">
 
-  <body class="bg-white text-black max-w-7xl mx-auto p-6 font-sans">
+{projects.map((project) => (
+  <ProjectCard
+    title={project.data.title}
+    cover={project.data.cover}
+    slug={project.slug}
+  />
+))}
 
+</div>
 
-    <!-- Main Content -->
-    <main class="max-w-8xl mx-auto p-6">
-      <h1 class="text-4xl font-bold mb-12 text-center">
-        Melanie Amaral
-      </h1>
-    </main>
-
-  </body>
-</html>
+</BaseLayout>

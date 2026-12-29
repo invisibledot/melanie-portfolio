@@ -27,8 +27,8 @@ const Layout = isOverlay ? FullBleedLayout : BaseLayout;
     </ProjectOverlay>
   ) : (
     <>
-      <h1 class="text-4xl font-bold mb-4">{title}</h1>
-      <p class="mb-6 opacity-70">{year} · {tools.join(", ")}</p>
+      <h1 class="text-4xl mb-4">{title}</h1>
+      <p class="font-sans uppercase text-xs tracking-wider mb-6 opacity-70">{year} · {tools.join(", ")}</p>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div class="lg:col-span-4">

@@ -1,10 +1,10 @@
 {
-  "name": "design-portfolio",
+  "name": "melanie-portfolio",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npx staticrypt dist/work/* -r -d dist/work",
+    "build": "astro build && npx staticrypt dist/private/* -r -d dist/private",
     "preview": "astro preview",
     "astro": "astro"
   },
